@@ -1,0 +1,42 @@
+version: '3.8'
+
+# Due to using mongo atlas cloud no need to add service for it
+
+# docker-compose --env-file <path-to env file> up -d --build
+
+services:
+
+# server does envirmonet checking at server.js code
+  server:
+    image: local_server:latest
+      
+    container_name: ems_server
+
+    ports:
+      - 5500:5500
+
+    networks:
+      - app-net
+
+
+
+# client has to be provided with enviroment or by default it will build development env
+  client:
+    image: local_client:latest
+    container_name: ems_client
+    
+    ports:
+      - 3000:3000
+
+    networks:
+      - app-net 
+
+
+
+networks:
+  app-net :
+    driver : overlay
+
+
+
+
