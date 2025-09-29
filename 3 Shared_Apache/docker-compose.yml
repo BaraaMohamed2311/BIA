@@ -1,0 +1,27 @@
+
+services:
+  apache_1:
+    build: .
+    ports:
+      - "6001:80"
+    volumes:
+      - apache_shared:/var/www/html
+
+  apache_2:
+    build: .
+    ports:
+      - "6002:80"
+    volumes:
+      - apache_shared:/var/www/html
+
+  apache_3:
+    build: .
+    ports:
+      - "6003:80"
+    volumes:
+      - apache_shared:/var/www/html
+
+
+volumes:
+  apache_shared:
+    external: true
